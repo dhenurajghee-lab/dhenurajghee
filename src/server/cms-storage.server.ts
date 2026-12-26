@@ -1,11 +1,14 @@
 import crypto from "node:crypto";
 import fs from "node:fs/promises";
+import os from "node:os";
 import path from "node:path";
 
 import { DEFAULT_SITE_CONTENT } from "@/data/store";
 import type { CmsEnvelope, SiteContent } from "@/lib/cms-types";
 
-const DATA_DIR = path.resolve(process.cwd(), "cms-data");
+const DATA_DIR = process.env["VERCEL"]
+  ? path.join(os.tmpdir(), "dhenuraj-cms-data")
+  : path.resolve(process.cwd(), "cms-data");
 const CONTENT_FILE = path.join(DATA_DIR, "site-content.json");
 const ADMIN_CONFIG_FILE = path.join(DATA_DIR, "admin-config.json");
 const UPLOADS_DIR = path.join(DATA_DIR, "uploads");
